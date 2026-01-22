@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeritaKita - Hubungi Kami</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .contact-section {
+            background-color: #f1f1f1;
+            padding: 4rem 0;
+            min-height: 80vh;
+        }
+
+        footer {
+            background-color: #0c2d48;
+            /* Professional Blue */
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            width: auto;
+            margin-right: 0px;
+            border-radius: 0px;
+            padding: 0px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="assets/images/logo.png" alt="Logo" width="60`" height="30"
+                    class="d-inline-block align-text-top me-2 rounded">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Hubungi Kami</h2>
+                <p class="text-muted">Punya berita menarik atau masukan? Kirimkan pesan kepada kami.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+
+                            <form id="contactForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" name="from_name" class="form-control" placeholder="Nama Anda"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Alamat Email</label>
+                                        <input type="email" name="from_email" class="form-control"
+                                            placeholder="email@contoh.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Subjek Pesan</label>
+                                    <select name="subject" class="form-select">
+                                        <option selected>Kirim Berita</option>
+                                        <option>Kerjasama Iklan</option>
+                                        <option>Masukan / Saran</option>
+                                        <option>Lainnya</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Isi Pesan</label>
+                                    <textarea name="message" class="form-control" rows="5"
+                                        placeholder="Tulis pesan Anda di sini..." required></textarea>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" id="btnSubmit" class="btn btn-danger btn-lg">Kirim
+                                        Pesan</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; 2026 Portal Berita Kita. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script>
+        // Initialize EmailJS with your Public Key
+        // REPLACE 'YOUR_PUBLIC_KEY' WITH THE KEY FROM THE DASHBOARD
+        emailjs.init("2PjQ59qk4MUa8H_4O");
+
+        const btn = document.getElementById('btnSubmit');
+        const form = document.getElementById('contactForm');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            // Change button text to show loading
+            btn.innerHTML = 'Sedang Mengirim...';
+            btn.disabled = true;
+
+            // Send Form using EmailJS
+            // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID'
+            const serviceID = 'service_xtd0fnu';
+            const templateID = 'template_6sfxm46'; // Retrieve this from EmailJS Dashboard
+
+            emailjs.sendForm(serviceID, templateID, this)
+                .then(() => {
+                    btn.innerHTML = 'Kirim Pesan';
+                    btn.disabled = false;
+                    alert('Sukses! Pesan Anda telah terkirim.');
+                    form.reset();
+                }, (err) => {
+                    btn.innerHTML = 'Kirim Pesan';
+                    btn.disabled = false;
+                    alert(JSON.stringify(err));
+                });
+        });
+    </script>
+</body>
+
+</html>

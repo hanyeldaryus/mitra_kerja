@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeritaKita - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("assets/images/hero-section.jpg");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid #dc3545;
+        }
+
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        footer {
+            background-color: #212529;
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            width: auto;
+            margin-right: 0px;
+            border-radius: 0px;
+            padding: 0px;
+        }
+
+        .hero-section h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-section .text-muted {
+            color: #f8f9fa !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="assets/images/logo.png" alt="Logo" width="60`" height="30"
+                    class="d-inline-block align-text-top me-2 rounded">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Berita Terkini Hari Ini</h1>
+            <p class="lead text-muted">Update informasi terpercaya, aktual, dan tajam.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card news-card h-100 shadow-sm">
+                    <img src="assets/images/tech.jpg" class="card-img-top" alt="Teknologi AI">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Teknologi</span>
+                        <h5 class="card-title">Peluncuran Smartphone 2024</h5>
+                        <p class="card-text small text-muted">Inovasi terbaru dalam dunia gadget yang akan mengubah cara
+                            kita berkomunikasi...</p>
+                        <a href="content/tech.html" class="btn btn-outline-dark btn-sm mt-2">Baca Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card news-card h-100 shadow-sm">
+                    <img src="assets/images/economy.jpg" class="card-img-top" alt="Ekonomi">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Ekonomi</span>
+                        <h5 class="card-title">IHSG Menguat Signifikan</h5>
+                        <p class="card-text small text-muted">Indeks harga saham gabungan hari ini ditutup menguat di
+                            sesi kedua perdagangan...</p>
+                        <a href="content/economy.html" class="btn btn-outline-dark btn-sm mt-2">Baca Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card news-card h-100 shadow-sm">
+                    <img src="assets/images/sport.jpg" class="card-img-top" alt="Olahraga">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">Olahraga</span>
+                        <h5 class="card-title">Timnas Menang Telak</h5>
+                        <p class="card-text small text-muted">Pertandingan semalam menjadi sejarah baru bagi
+                            perkembangan sepak bola nasional...</p>
+                        <a href="content/sport.html" class="btn btn-outline-dark btn-sm mt-2">Baca Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; 2026 Portal Mitra Kita. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
